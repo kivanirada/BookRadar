@@ -1,5 +1,4 @@
 ﻿using BookRadar.Data;
-using BookRadar.Models;
 using BookRadar.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
