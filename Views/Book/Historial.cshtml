@@ -1,0 +1,46 @@
+﻿@model List<BookRadar.Models.HistorialBusqueda>
+@{
+    ViewData["Title"] = "Historial de búsquedas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 m-0">Historial de búsquedas</h2>
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
+@if (Model is null || !Model.Any())
+{
+    <div class="alert alert-info">Aún no hay búsquedas guardadas.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Autor</th>
+                        <th>Título</th>
+                        <th style="width:120px">Año</th>
+                        <th style="width:280px">Editorial</th>
+                        <th style="width:200px">Fecha (UTC)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model)
+                    {
+                        <tr>
+                            <td><span class="badge bg-secondary-subtle text-secondary-emphasis">@h.Autor</span></td>
+                            <td class="fw-medium">@h.Titulo</td>
+                            <td>@(h.AnioPublicacion?.ToString() ?? "-")</td>
+                            <td>@(h.Editorial ?? "-")</td>
+                            <td>@h.FechaConsulta.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
